@@ -5,6 +5,7 @@ const handlebars = require("express-handlebars")
 
 const viewsRouter = require("./routes/views.router")
 const productsRouter = require("./routes/products.router")
+const cartsRouter = require("./routes/carts.router")
 
 const app = express()
 
@@ -28,6 +29,7 @@ app.use(express.static("./public"))
 
 app.use("/", viewsRouter)
 app.use("/api/products", productsRouter)
+app.use("/api/carts", cartsRouter)
 
 server.listen(8080, () => {
     console.log("Servidor escuchando en puerto 8080")
@@ -38,11 +40,8 @@ io.on("connection", (socket) => {
     console.log("cliente conectado")
 
     socket.on("newProduct", (data) => {
-
         console.log("nuevo producto", data)
-
         io.emit("updateProducts", data)
-
     })
 
 })
