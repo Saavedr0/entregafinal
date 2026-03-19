@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Remera",
+    "description": "Remera negra",
+    "code": "REM001",
+    "price": 1000,
+    "status": true,
+    "stock": 20,
+    "category": "ropa",
+    "thumbnails": [],
+    "id": 1
+  }
+]
